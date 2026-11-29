@@ -2,6 +2,7 @@ import * as THREE from './vendor/three.module.js';
 
 export const DICE_TYPES = [4, 6, 8, 10, 12, 20, 100];
 export const MAX_DICE = 12;
+export const SETTLED_ALIGNMENT = 0.98;
 export const COLORS = { 4: '#e6b77c', 6: '#87baa7', 8: '#88b9da', 10: '#c59fe8', 12: '#dc92a7', 20: '#af97ed', 100: '#e0c781' };
 
 export function physicalCount(selection) {

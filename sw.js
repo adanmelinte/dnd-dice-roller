@@ -1,4 +1,4 @@
-const CACHE = 'rune-roller-v1';
+const CACHE = 'rune-roller-v2';
 const ASSETS = [
   './', './index.html', './styles.css', './app.js', './dice.js',
   './manifest.webmanifest', './icons/icon.svg', './icons/icon-192.png',

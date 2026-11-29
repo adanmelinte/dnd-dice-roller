@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from './vendor/three.module.js';
 import * as CANNON from './vendor/cannon-es.js';
-import { createModel, readDie, percentile, physicalCount, MAX_DICE } from './dice.js';
+import { createModel, readDie, percentile, physicalCount, MAX_DICE, SETTLED_ALIGNMENT } from './dice.js';
 
 for (const type of [4, 6, 8, 10, 12, 20]) {
   test(`d${type} has closed, convex, outward-facing collision geometry`, () => {
@@ -58,7 +58,7 @@ for (const type of [4, 6, 8, 10, 12, 20]) {
       world.addBody(body);
       for (let step = 0; step < 960 && body.sleepState !== CANNON.Body.SLEEPING; step++) world.step(1 / 60);
       assert.equal(body.sleepState, CANNON.Body.SLEEPING);
-      assert.ok(readDie(model, body.quaternion).up > 0.98);
+      assert.ok(readDie(model, body.quaternion).up >= SETTLED_ALIGNMENT);
       assert.ok(body.position.y > 0);
     }
   });
@@ -89,4 +89,15 @@ test('selection counts percentile pairs toward the mobile dice limit', () => {
   assert.equal(physicalCount({ 4: 1, 6: 2, 100: 3 }), 9);
   assert.equal(physicalCount({ 100: 6 }), MAX_DICE);
   assert.throws(() => createModel(7), /Unsupported die/);
+});
+
+test('an edge-balanced d20 is not accepted as a settled result', () => {
+  const model = createModel(20);
+  const first = model.faces[0];
+  const adjacent = model.faces.find(face => face !== first && face.indices.filter(i => first.indices.includes(i)).length === 2);
+  const edgeUp = first.normal.clone().add(adjacent.normal).normalize();
+  const q = new THREE.Quaternion().setFromUnitVectors(edgeUp, new THREE.Vector3(0, 1, 0));
+  const result = readDie(model, q);
+  assert.ok(result.up > 0.92);
+  assert.ok(result.up < SETTLED_ALIGNMENT);
 });

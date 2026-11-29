@@ -1,6 +1,6 @@
 import * as THREE from './vendor/three.module.js';
 import * as CANNON from './vendor/cannon-es.js';
-import { DICE_TYPES, MAX_DICE, COLORS, physicalCount, percentile, createModel, createMesh, readDie } from './dice.js';
+import { DICE_TYPES, MAX_DICE, SETTLED_ALIGNMENT, COLORS, physicalCount, percentile, createModel, createMesh, readDie } from './dice.js';
 
 const $ = id => document.getElementById(id);
 const selection = Object.fromEntries(DICE_TYPES.map(type => [type, type === 20 ? 1 : 0]));
@@ -223,7 +223,7 @@ function makeDie(type, mode, index, count) {
   body.angularVelocity.set((Math.random() - 0.5) * 16, (Math.random() - 0.5) * 16, (Math.random() - 0.5) * 16);
   scene.add(mesh);
   world.addBody(body);
-  const die = { model, mesh, body, mode, nudges: 0 };
+  const die = { model, mesh, body, mode, nudges: 0, lastNudgeAt: 0 };
   dice.push(die);
   return die;
 }
@@ -284,7 +284,7 @@ function animate(time) {
   renderer.render(scene, camera);
   const sleeping = dice.every(die => die.body.sleepState === CANNON.Body.SLEEPING);
   if (sleeping) {
-    const cocked = dice.filter(die => readDie(die.model, die.body.quaternion, die.mode).up < 0.92);
+    const cocked = dice.filter(die => readDie(die.model, die.body.quaternion, die.mode).up < SETTLED_ALIGNMENT);
     if (!cocked.length) { finishRoll(true); return; }
     for (const die of cocked) {
       if (die.nudges >= 2) { finishRoll(false); return; }
@@ -293,7 +293,7 @@ function animate(time) {
   }
   if (rollElapsed > 8) {
     for (const die of dice) {
-      if (die.body.sleepState !== CANNON.Body.SLEEPING && die.nudges < 2) nudge(die);
+      if (die.body.sleepState !== CANNON.Body.SLEEPING && die.nudges < 2 && rollElapsed - die.lastNudgeAt >= 4) nudge(die);
     }
   }
   if (rollElapsed > 16) { finishRoll(false); return; }
@@ -302,6 +302,7 @@ function animate(time) {
 
 function nudge(die) {
   die.nudges++;
+  die.lastNudgeAt = rollElapsed;
   die.body.wakeUp();
   die.body.velocity.set((Math.random() - 0.5) * 2, 4, (Math.random() - 0.5) * 2);
   die.body.angularVelocity.set(3 + Math.random() * 3, 2, 3);
