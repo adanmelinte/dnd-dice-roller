@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#11131d">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Rune Roller">
+  <meta name="description" content="Your pocket-sized tabletop. Roll a full set of 3D D&D dice, even offline.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <title>Rune Roller · 3D D&D Dice</title>
+</head>
+<body>
+  <header class="app-header">
+    <a class="brand" href="./" aria-label="Rune Roller home"><span class="brand-mark">⬡</span> RUNE <span>ROLLER</span></a>
+    <span class="connection" id="offline-status">TABLETOP, ANYWHERE</span>
+  </header>
+  <main>
+    <section class="intro">
+      <p class="eyebrow">YOUR NEXT ADVENTURE STARTS HERE</p>
+      <h1>Let fate <em>decide.</em></h1>
+      <p>Pick your dice. Make your move. Roll something legendary.</p>
+    </section>
+    <div class="workspace">
+      <section class="table-panel" aria-label="Dice roller">
+        <div class="panel-heading"><span><span class="live-dot"></span> THE ROLLING TABLE</span><span id="table-count">1 DIE READY</span></div>
+        <div id="table">
+          <canvas id="dice-canvas" aria-label="3D dice rolling table"></canvas>
+          <div class="table-hint" id="table-hint">A little chance. A lot of possibility.</div>
+          <div class="table-label">RUNE ROLLER <span>✦</span> ADVENTURE AWAITS</div>
+        </div>
+        <div class="result-bar" aria-live="polite" aria-atomic="true">
+          <div><span class="eyebrow">YOUR RESULT</span><p id="result-detail">Ready when you are.</p></div>
+          <div class="total" id="result-total">—</div>
+        </div>
+        <div class="selection-heading"><h2>Choose your dice</h2><button class="text-button" id="clear-selection" type="button">Clear selection</button></div>
+        <div class="dice-picker" id="dice-picker"></div>
+        <div class="roll-controls">
+          <p id="selection-summary">1 × d20 <span>· Tap a die to add more</span></p>
+          <button id="roll-button" type="button"><span aria-hidden="true">⟳</span> Roll dice</button>
+        </div>
+        <p class="notice" id="notice" role="status"></p>
+      </section>
+      <aside class="history-panel">
+        <div class="selection-heading"><h2>Roll history</h2><button class="text-button" id="clear-history" type="button">Clear</button></div>
+        <p class="history-caption">Every roll tells a story.</p>
+        <ol id="history-list"></ol>
+        <div id="history-empty"><span aria-hidden="true">✧</span><h3>A fresh adventure</h3><p>Your rolls will appear here.<br>May the odds be in your favor.</p></div>
+        <div class="install-tip"><span aria-hidden="true">↗</span><div><h3>Keep your dice close</h3><p>In Safari, tap <strong>Share → Add to Home Screen</strong>. Once cached, your dice work offline.</p><p id="install-status">Preparing offline mode…</p></div></div>
+      </aside>
+    </div>
+    <footer>MADE FOR THE TABLETOP <span>✦</span> NO ACCOUNT. JUST ADVENTURE.</footer>
+  </main>
+  <noscript><p class="notice">Enable JavaScript to use the 3D dice roller.</p></noscript>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
